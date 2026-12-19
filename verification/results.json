@@ -1,0 +1,99 @@
+{
+  "mode": "formal",
+  "status": "PASS",
+  "checks": {
+    "matching_initial_derivatives": true,
+    "turning_identity": true,
+    "positive_factors": true,
+    "five_weight_derivatives": true,
+    "critical_output": true,
+    "threshold_signs": true,
+    "lead_at_equal_speed": true,
+    "low_target": true,
+    "high_target": true,
+    "arrival_crossing": true,
+    "rk4_agreement": true,
+    "rk4_refinement": true
+  },
+  "four_weights": [
+    {
+      "u": 1.75,
+      "du": 36.09375,
+      "ddu": 295.8593749999998,
+      "d3u": -20258.289388020843,
+      "h": 7.700962035123975
+    },
+    {
+      "u": 1.7499999999999998,
+      "du": 36.09374999999999,
+      "ddu": 295.85937500000017,
+      "d3u": -18165.262044270818,
+      "h": 14.949541580578513
+    }
+  ],
+  "turning_error": 2.773958840407431e-11,
+  "five_weights": [
+    {
+      "target": 3.5,
+      "u": 1.0000000000000002,
+      "du": 19.375000000000007,
+      "ddu": 334.21875000000006,
+      "max_initial_error": 1.1368683772161603e-13,
+      "third_gap": 37.50000000001273,
+      "predicted": 37.5,
+      "turning_error": 1.2136069926782511e-11
+    },
+    {
+      "target": 7.5,
+      "u": 1.0000000000000002,
+      "du": 50.37500000000002,
+      "ddu": 2883.9687500000014,
+      "max_initial_error": 2.7284841053187847e-12,
+      "third_gap": 659.0999999998603,
+      "predicted": 659.1,
+      "turning_error": 9.026734915096313e-11
+    }
+  ],
+  "critical_output": 4.248446505372158,
+  "nearby_rate_gaps": [
+    0.00015694185002246286,
+    0.0,
+    -0.00015800047934533268
+  ],
+  "times_at_critical": [
+    0.02749847248617756,
+    0.027492160118010596
+  ],
+  "quadrature_order": 96,
+  "passage_crossing": {
+    "time": 0.04494712608030382,
+    "output": 6.877657958608736
+  },
+  "rk4_steps": 2500,
+  "rk4": [
+    {
+      "target": 3.5,
+      "k_gap": 0.008741942861249186,
+      "gap_at_0_1": 0.0002456728405118014,
+      "crossings": []
+    },
+    {
+      "target": 7.5,
+      "k_gap": -0.09999999999999432,
+      "gap_at_0_1": -1.6696123976700505e-06,
+      "crossings": [
+        {
+          "time": 0.044947126080282035,
+          "output": 6.877657958604024
+        }
+      ]
+    }
+  ],
+  "refined_steps": 5000,
+  "refined_crossings": [
+    {
+      "time": 0.044947126080430756,
+      "output": 6.877657958618263
+    }
+  ]
+}

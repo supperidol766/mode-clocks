@@ -1,0 +1,194 @@
+\documentclass[11pt,a4paper,twocolumn]{article}
+\usepackage[top=19mm,bottom=20mm,left=17mm,right=17mm,columnsep=7mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{newtxmath}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{balance}
+\usepackage[hidelinks,unicode]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{4pt plus 1pt}
+\setlength{\belowdisplayshortskip}{4pt plus 1pt}
+\setlength{\jot}{3pt}
+\setlength{\emergencystretch}{1.5em}
+\renewcommand{\baselinestretch}{1.01}
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{9pt plus 2pt minus 2pt}{4pt}
+\setlist[enumerate]{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=0pt}
+\newtheorem{theorem}{Theorem}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\dd}{\mathrm{d}}
+\hypersetup{pdftitle={A Crossing Criterion for Deep Linear Learning Curves},pdfsubject={Order of scalar modes under gradient flow}}
+\pagestyle{plain}
+\begin{document}
+\twocolumn[
+\begin{center}
+{\LARGE\bfseries A Crossing Criterion for\par Deep Linear Learning Curves\par}
+\vspace{7pt}
+\end{center}
+]
+Two runs start with the same output, velocity and acceleration. One pulls ahead at third order. Can the other catch up? For a scalar mode with four weights the answer is no. With five it can depend on the target. We prove a criterion by comparing arrival times.
+
+\section{The time to reach a given output}
+Take one decoupled mode of Saxe, McClelland, and Ganguli~\cite[Eq.~(14)]{saxe} with $m$ weights and time constant one. For the loss $(s-u)^2/2$, Euclidean gradient flow gives
+\begin{equation}
+ u=\prod_{j=1}^m x_j,\qquad \dot x_j=(s-u)u/x_j .
+ \label{eq:flow}
+\end{equation}
+Assume $x_j(0)>0$ and $0<u_0=u(0)<s$. Each squared weight has derivative $2u(s-u)$, so $x_j^2=q_j+z$ with $q_j=x_j(0)^2$ and a common displacement $z$~\cite[Eq.~(5)]{diag}. Thus
+\begin{equation}
+\begin{aligned}
+ P(z)&=\prod_{j=1}^m(q_j+z),\qquad u^2=P(z),\\
+ \dot z&=2u(s-u),\qquad z(0)=0.
+\end{aligned}
+\label{eq:P}
+\end{equation}
+
+At a given output $U$ the displacement $P^{-1}(U^2)$ may differ between runs. The inverse exists since $P'>0$ on $[0,\infty)$. Differentiating \eqref{eq:P} gives
+\begin{equation}
+\begin{aligned}
+ k(U)&=P'\big(P^{-1}(U^2)\big),\\
+ \dot u&=(s-u)k(u).
+\end{aligned}
+\label{eq:rate}
+\end{equation}
+Here $k(u)=\|\nabla_x u\|^2$ depends only on the output and initialization, as in \cite[Thm.~3.11]{intrinsic}. The time to reach $U\in(u_0,s)$ is
+\begin{equation}
+ T(U)=\int_{u_0}^{U}\frac{\dd v}{(s-v)k(v)} .
+ \label{eq:time}
+\end{equation}
+Since $k(s)>0$, $T(U)\to\infty$ as $U\uparrow s$. Thus $u$ increases to $s$ and $\dot u\to0$. The residual decays at limiting rate $k(s)$ since $-\dd\log(s-u)/\dd t=k(u)$.
+
+\section{Matching the initial derivatives}
+Fix $m$, $s$ and $u_0$ for both runs. Identical polynomials give identical curves by \eqref{eq:rate}. Otherwise label the runs so that
+\[
+ P_B(z)-P_A(z)=cz^r+O(z^{r+1}),\quad c>0.
+\]
+The constant and leading terms agree, so $1\le r\le m-1$.
+
+If the outputs agree through order $j-1$, then \eqref{eq:P} gives $z_B-z_A=O(t^{j+1})$. Hence at order $j$ we may use $z_B$ in both polynomials. The coefficients agree for $j<r$. At $j=r$, use $\dot z_B(0)=2u_0(s-u_0)$ and divide by $u_B+u_A$ to get
+\begin{equation}
+ u_B-u_A=\frac{c[2u_0(s-u_0)]^r}{2u_0}t^r+O(t^{r+1}).
+ \label{eq:first}
+\end{equation}
+B leads for small positive times. For distinct polynomials, matching through acceleration forces $r\ge3$, so for $m\le3$ the curves must coincide.
+
+\section{A criterion for crossing}
+\begin{theorem}
+Suppose $P_A\ne P_B$, with B labeled as in \eqref{eq:first}. If $m=r+1$, then $u_B(t)>u_A(t)$ for all $t>0$. If $m=r+2$, A overtakes B if and only if
+\begin{equation}
+                       k_B(s)<k_A(s).
+\label{eq:test}
+\end{equation}
+In this case they cross exactly once. If the inequality fails, B leads at every finite positive time.
+\end{theorem}
+
+\begin{proof}
+At $U=\sqrt{P_B(z)}$ write the displacement of A as $z+D(z)$. Since $P_A(z+D)=P_B(z)$ and $P_A$ is increasing, $D$ has the sign of $P_B(z)-P_A(z)$. Differentiation gives
+\begin{equation}
+ 1+D'(z)=\frac{k_B(U)}{k_A(U)}>0 .
+ \label{eq:D}
+\end{equation}
+Near zero, $D(z)=cz^r/P_A'(0)+O(z^{r+1})$, so $D'>0$. For $z,a>0$ put
+\[
+ G(z,a)=\frac{P_A(z+a)-P_A(z)}{z^r}.
+\]
+We have $G_a>0$. For fixed $a$, expansion gives positive coefficients for every power from $z^{-r}$ to $z^{m-1-r}$.
+
+If $m=r+1$, then $D>0$ and $G(z,D)=c$. Since $G_z<0$, we get $D'=-G_z/G_a>0$ everywhere.
+
+If $m=r+2$, write $P_B-P_A=z^r(c+dz)$. On the interval where $D>0$, $G(z,D)=c+dz$. The extra linear term leaves $G_{zz}>0$. Differentiating twice at any zero of $D'$ gives
+\[
+ D''=-G_{zz}/G_a<0.
+\]
+Thus $D'$ goes from positive to negative at every zero. It can do so at most once.
+
+Only $d<0$ allows $D$ to vanish again. At $z_*=-c/d$ we have $D'(z_*)=dz_*^r/P_A'(z_*)<0$.
+
+For $z>z_*$ interchange the runs. Put $x=z+D(z)$ and $E(x)=z-x>0$. Since $P_B(x+E)=P_A(x)$,
+\[
+ \frac{P_B(x+E)-P_B(x)}{x^{r+1}}+\frac{c}{x}+d=0.
+\]
+For fixed $E$ the quotient is a polynomial in $1/x$ with positive coefficients. The left side decreases strictly in $x$ and increases in $E$, so $E'>0$. As $x$ increases with $z$ by \eqref{eq:D}, $D'=-E'(x)x'<0$.
+
+By \eqref{eq:D}, $k_B-k_A$ has at most one zero for $U>u_0$ and changes there from positive to negative. Put $F=T_B-T_A$. By \eqref{eq:time}, $F(u_0)=0$ and
+\[
+ F'(U)=\frac{1/k_B(U)-1/k_A(U)}{s-U}.
+\]
+If $k_B(s)\ge k_A(s)$, the rate gap stays positive on $(u_0,s)$ even when its sole zero is at $s$. Thus $F'<0$ throughout and B reaches every interior output first.
+
+Under \eqref{eq:test}, $F$ first decreases, then increases. The numerator tends to a positive constant, so $F$ diverges logarithmically to $+\infty$. At its unique interior zero both runs arrive together. A arrives first at all higher outputs below $s$.
+\end{proof}
+
+\section{Changing the target}
+Take five weights with
+\[
+\begin{aligned}
+ q_A&=(1/4,1/2,1,2,4),\\
+ P_B(z)&=P_A(z)+z^3(1-z)/10 .
+\end{aligned}
+\]
+The signs of $P_B$ alternate at $-5,-3,-3/2,-3/4,-3/8,0$. Its five negative roots give the entries of $-q_B$.
+
+Here $u_0=1$ and $r=3$. At $z=1$ both polynomials equal $7.5^2$ and $P_B'(1)-P_A'(1)=-0.1$. Thus $k_B-k_A$ has a unique zero above 1, at $U_*\simeq4.24845$. A overtakes B precisely when $s>U_*$.
+
+\balance
+For $s=3.5$, B stays ahead. For $s=7.5$, B reaches $U_*$ at time $0.0274922$ and A at $0.0274985$. Their speeds agree at this output, where B's lead in time is greatest. A catches up at output $6.87766$ and time $0.0449471$.
+
+\begin{remark}
+For any $m\ge r+2$ take a monic $P_A$ with $m$ distinct negative roots, $Z>0$ and $s^2=P_A(Z)$. Set $P_B=P_A+\varepsilon z^r(Z-z)$. Small $\varepsilon>0$ preserves opposite signs at the ends of disjoint negative intervals around the roots. On $(0,Z)$, $G(z,D)=\varepsilon(Z-z)$. Every integer power of $z$ is convex there and $z^{-r}$ is strictly convex. Thus $G_{zz}>0$, so any stationary point is a strict maximum. There is exactly one since $D$ is positive inside and zero at both ends. Also $k_B(s)-k_A(s)=-\varepsilon Z^r$, so the arrival times cross once. For $m>r+2$ this proves existence only.
+\end{remark}
+
+\section{Turning of the weights}
+Let $n=\dot x/\|\dot x\|$ and $h=\|\dot n\|^2$. In \eqref{eq:flow}, $\dot x$ is parallel to $\nabla u$, so the normal acceleration $\|\dot x\|\dot n$ contributes zero to $\nabla u^\top\ddot x$. For two runs matched through second order, the difference in $h$ enters the next derivative. At $t=0$,
+\begin{equation}
+ u_B^{(3)}-u_A^{(3)}=8\dot u_0(h_B-h_A).
+ \label{eq:h}
+\end{equation}
+
+To prove \eqref{eq:h}, put $p_j=n_j^2=x_j^{-2}/\sum_i x_i^{-2}$, $C=\sum_jp_j^2$ and $\mathcal D=\dd/\dd\log u$. Since $k=u^2\sum_jx_j^{-2}$,
+\[
+\begin{aligned}
+ \mathcal D\log x_j&=p_j,\quad \mathcal Dp_j=-2p_j(p_j-C),\\
+ \mathcal D\log k&=2(1-C),\\
+ \mathcal D^2\log k&=8\sum_jp_j(p_j-C)^2=8h(u/\dot u)^2 .
+\end{aligned}
+\]
+The last equality uses $\mathcal D n_j=-n_j(p_j-C)$. Matching through order two fixes $k$ and $k'$ at $u_0$. Writing $\Delta$ for B minus A, we get $\Delta\mathcal D^2\log k=u_0^2\Delta k''/k$ there. Differentiating \eqref{eq:rate} twice gives $\Delta u^{(3)}=(s-u_0)\dot u_0^2\Delta k''$, proving \eqref{eq:h}.
+
+For example, at $s=4$ take
+\[
+ q_A=\frac{(168,56,12,9)}{24},\quad
+ q_B=\frac{(252,24,21,8)}{24}.
+\]
+Direct multiplication gives $P_B-P_A=5z^3/2$. Both initial accelerations are $18935/64$, but $h_A\simeq7.70$ and $h_B\simeq14.95$. Thus B leads at third order by \eqref{eq:h} and keeps its lead by Theorem~1.
+
+With five weights matched through acceleration, unequal turning rates fix the third-order lead. Whether A catches up depends on the rates at $s$. If the outputs first differ at order four, then $m=r+1$ and B keeps its lead. The argument applies to one decoupled mode under continuous gradient flow. It gives no such guarantee for discrete gradient descent or SGD.
+
+\smallskip
+{\small\textbf{Disclosure.} AI assistance was used to develop the proofs, draft the text, write the code, and check the results.\par}
+
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\bibitem{saxe}
+Andrew M. Saxe, James L. McClelland, and Surya Ganguli.
+\newblock \href{https://arxiv.org/abs/1312.6120v3}{Exact solutions to the nonlinear dynamics of learning in deep linear neural networks}.
+\newblock \emph{ICLR}, 2014.
+\bibitem{diag}
+Hippolyte Labarri\`ere, Cesare Molinari, Lorenzo Rosasco, Cristian Vega, and Silvia Villa.
+\newblock \href{https://arxiv.org/abs/2412.16765v3}{Optimization insights into deep diagonal linear networks}.
+\newblock \emph{arXiv:2412.16765v3}, 2026.
+\bibitem{intrinsic}
+Sibylle Marcotte, Gabriel Peyr\'e, and R\'emi Gribonval.
+\newblock \href{https://arxiv.org/abs/2508.07370v2}{Intrinsic training dynamics of deep neural networks}.
+\newblock \emph{ICLR}, 2026.
+\end{thebibliography}
+\end{document}
